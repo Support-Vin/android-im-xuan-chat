@@ -1,0 +1,31 @@
+dependencies {
+    // 以下为 "首信易直支付" 依赖
+    api Config.depConfig.lib_common_silent.dep
+    api Config.depConfig.payease_services.dep
+    api Config.depConfig.payease_webox.dep
+
+    implementation Config.depConfig.androidx_appcompat.dep
+    implementation Config.depConfig.material.dep
+    implementation Config.depConfig.androidx_cardview.dep
+    implementation Config.depConfig.androidx_constraintlayout.dep
+    implementation Config.depConfig.kotlin.dep
+    implementation Config.depConfig.glide.dep
+    implementation Config.depConfig.base_rvadapter.dep
+    implementation Config.depConfig.rxjava2_rxandroid.dep
+    implementation Config.depConfig.reactive_streams.dep
+    implementation Config.depConfig.retrofit2.dep
+    implementation Config.depConfig.retrofit2_converter_gson.dep
+    implementation Config.depConfig.retrofit2_rxjava2_adapter.dep
+    implementation Config.depConfig.logging_interceptor.dep
+    implementation Config.depConfig.retrofit2_converter_scalars.dep
+    implementation Config.depConfig.eventbus.dep
+    implementation Config.depConfig.fastjson.dep
+    implementation Config.depConfig.permission_yanzhenjie.dep
+    implementation Config.depConfig.lifecycle_extensions.dep
+}
+
+ext {
+    PUBLISH_GROUP_ID = 'io.github.watayouxiang.tio'
+    PUBLISH_ARTIFACT_ID = 'payease'
+    PUBLISH_VERSION = '2.4.5'
+}

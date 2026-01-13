@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@+id/imageView2"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="国家政策国家政策"
+            android:textColor="@color/black"
+            android:textSize="@dimen/sp_18"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_title"
+            android:layout_toStartOf="@+id/imageView2"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="文案文案文案文案文案文案文案文案文案文案文案文案文案..."
+            android:textColor="#AFB2B7"
+            android:textSize="@dimen/sp_12" />
+
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="@dimen/dp_15"
+            android:src="@drawable/androidutils_ic_forward_new" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_0_8"
+            android:layout_below="@+id/tv_content"
+            android:background="#E5E0DA" />
+    </RelativeLayout>
+
+</layout>

@@ -1,0 +1,26 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipChildren="false">
+
+    <TextView
+        android:id="@+id/tab_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="2dp"
+        android:text="聊天"
+        android:textColor="#2A2424"
+        android:textSize="20sp" />
+
+    <com.tiocloud.chat.widget.textview.TabUnreadTextView
+        android:id="@+id/tv_unread"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|right"
+        android:text="1"
+        tools:ignore="RtlHardcoded" />
+
+</FrameLayout>

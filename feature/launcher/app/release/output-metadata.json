@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "artifactType": {
+    "type": "APK",
+    "kind": "Directory"
+  },
+  "applicationId": "com.xuanchat.mm",
+  "variantName": "release",
+  "elements": [
+    {
+      "type": "SINGLE",
+      "filters": [],
+      "attributes": [],
+      "versionCode": 13,
+      "versionName": "3.0",
+      "outputFile": "TioIm-release-V3.0-2025-12-08_09-49-56.apk"
+    }
+  ],
+  "elementType": "File"
+}

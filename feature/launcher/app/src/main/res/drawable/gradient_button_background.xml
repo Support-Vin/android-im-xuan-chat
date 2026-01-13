@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <layer-list>
+            <!-- 阴影层 -->
+            <item android:top="2dp" android:left="1dp" android:right="1dp">
+                <shape>
+                    <solid android:color="#3BE4A3" /> <!-- 半透明黑色模拟阴影 -->
+                    <corners android:radius="30dp" />
+                </shape>
+            </item>
+            <!-- 渐变背景层 -->
+            <item android:bottom="2dp">
+                <shape>
+                    <gradient
+                        android:startColor="#3BE4A3"
+                        android:endColor="#05B471"
+                        android:type="linear"
+                        android:angle="90" />
+                    <corners android:radius="30dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

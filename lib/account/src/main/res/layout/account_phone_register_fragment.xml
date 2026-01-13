@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.text.TextUtils" />
+
+        <variable
+            name="data"
+            type="com.tiocloud.account.feature.register.PhoneRegisterFragment" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:id="@+id/statusBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <ImageView
+            android:id="@+id/iv_top_bg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/statusBar" />
+
+
+        <TextView
+            android:id="@+id/tv_top_right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="10dp"
+            android:onClick="@{data.onClick_topRight}"
+            android:padding="5dp"
+            android:text="密码登录"
+            android:textColor="#6FE1EC"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="@id/iv_top_bg"
+            app:layout_constraintTop_toTopOf="@id/iv_top_bg" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="欢迎注册"
+            android:textColor="#2A2424"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/iv_top_bg" />
+
+        <com.watayouxiang.androidutils.widget.qmui.TioShadowLayout
+            android:id="@+id/ll_phone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="36dp"
+            android:layout_marginTop="37dp"
+            android:layout_marginRight="36dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_title">
+
+            <com.watayouxiang.androidutils.widget.edittext.TioEditText
+                android:id="@+id/et_phone"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/account_sel_et"
+                android:digits="0123456789qwertyuioplkjhgfdsazxcvbnmQWERTYUIOPLKJHGFDSAZXCVBNM"
+                android:drawableLeft="@drawable/account_ic_phone_new"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:hint="请输入手机号"
+                android:imeOptions="actionNext"
+                android:inputType="textCapCharacters"
+                android:singleLine="true"
+                android:text="@={data.txt_phone}"
+                android:textColor="#2A2424"
+                android:textColorHint="#DAD5D5"
+                android:textSize="12sp"
+                />
+        </com.watayouxiang.androidutils.widget.qmui.TioShadowLayout>
+
+        <com.watayouxiang.androidutils.widget.qmui.TioShadowLayout
+            android:id="@+id/ll_code"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="36dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="36dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_phone">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.watayouxiang.androidutils.widget.edittext.TioEditText
+                    android:id="@+id/et_code"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:background="@drawable/account_sel_et"
+                    android:drawableLeft="@drawable/account_ic_safe_new"
+                    android:drawablePadding="4dp"
+                    android:gravity="center_vertical"
+                    android:hint="请输入短信验证码"
+                    android:imeOptions="actionNext"
+                    android:inputType="number"
+                    android:paddingRight="100dp"
+                    android:singleLine="true"
+                    android:text="@={data.txt_code}"
+                    android:textColor="#2A2424"
+                    android:textColorHint="#DAD5D5"
+                    android:textSize="12sp"
+                    />
+
+                <TextView
+                    android:id="@+id/tv_reqPhoneCode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:gravity="center"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:enabled="@{!TextUtils.isEmpty(data.txt_phone) &amp;&amp; !data.isStartTimer}"
+                    android:onClick="@{data.onClick_reqPhoneCode}"
+                    android:padding="5dp"
+                    android:text="获取验证码"
+                    android:background="@drawable/wallet_btn_bg_blue_2"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </RelativeLayout>
+        </com.watayouxiang.androidutils.widget.qmui.TioShadowLayout>
+
+        <com.watayouxiang.androidutils.widget.qmui.TioShadowLayout
+            android:id="@+id/ll_nick"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="36dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="36dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_code">
+
+            <com.watayouxiang.androidutils.widget.edittext.TioEditText
+                android:id="@+id/et_nick"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/account_sel_et"
+                android:drawableLeft="@drawable/account_ic_user_new"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:hint="请设置您的昵称"
+                android:imeOptions="actionNext"
+                android:inputType="text"
+                android:singleLine="true"
+                android:text="@={data.txt_nick}"
+                android:textColor="#2A2424"
+                android:textColorHint="#DAD5D5"
+                android:textSize="12sp"  />
+        </com.watayouxiang.androidutils.widget.qmui.TioShadowLayout>
+
+        <com.watayouxiang.androidutils.widget.qmui.TioShadowLayout
+            android:id="@+id/ll_pwd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="36dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="36dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_nick">
+
+            <com.watayouxiang.androidutils.widget.edittext.TioEditText
+                android:id="@+id/et_pwd"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/account_sel_et"
+                android:drawableLeft="@drawable/account_ic_lock_new"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:hint="请设置登录密码"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:text="@={data.txt_pwd}"
+                android:textColor="#2A2424"
+                android:textColorHint="#DAD5D5"
+                android:textSize="12sp"  />
+        </com.watayouxiang.androidutils.widget.qmui.TioShadowLayout>
+
+
+        <com.watayouxiang.androidutils.widget.qmui.TioShadowLayout
+            android:id="@+id/ll_icode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="36dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="36dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_pwd">
+
+            <com.watayouxiang.androidutils.widget.edittext.TioEditText
+                android:id="@+id/et_icode"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/account_sel_et"
+                android:drawableLeft="@drawable/account_ic_icode"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:hint="请输入平台ID"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:singleLine="true"
+                android:text="@={data.txt_icode}"
+                android:textColor="#2A2424"
+                android:textColorHint="#DAD5D5"
+                android:textSize="12sp"  />
+        </com.watayouxiang.androidutils.widget.qmui.TioShadowLayout>
+
+
+        <com.watayouxiang.androidutils.widget.qmui.TioShadowLayout
+            android:id="@+id/ll_icode_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="36dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="36dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_icode">
+
+            <com.watayouxiang.androidutils.widget.edittext.TioEditText
+                android:id="@+id/et_icode_name"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/account_sel_et"
+                android:drawableLeft="@drawable/account_ic_icode"
+                android:drawablePadding="4dp"
+                android:gravity="center_vertical"
+                android:hint="请输入平台名称"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:singleLine="true"
+                android:text="@={data.txt_icode_name}"
+                android:textColor="#2A2424"
+                android:textColorHint="#DAD5D5"
+                android:textSize="12sp"  />
+        </com.watayouxiang.androidutils.widget.qmui.TioShadowLayout>
+
+
+        <!--绑定已有邮箱-->
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/tv_bindEmail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginLeft="15dp"
+            android:drawableLeft="@drawable/account_sel_checkbox"
+            android:drawablePadding="5dp"
+            android:gravity="center"
+            android:onClick="@{data.onClick_bindEmail}"
+            android:text="绑定已有邮箱账号"
+            android:textColor="#6FE1EC"
+            android:textSize="10sp"
+            app:layout_constraintStart_toStartOf="@id/ll_icode"
+            app:layout_constraintTop_toBottomOf="@id/ll_icode" />
+
+        <!--协议-->
+        <com.tiocloud.account.widget.ProtocolView
+            android:id="@+id/protocolView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="@id/ll_icode_name"
+            app:layout_constraintTop_toBottomOf="@id/ll_icode_name"
+            />
+
+        <!--注册-->
+        <com.watayouxiang.androidutils.widget.qmui.TioShadowLayout
+            android:id="@+id/ll_ok"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="36dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginRight="36dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/protocolView">
+
+            <com.qmuiteam.qmui.widget.roundwidget.QMUIRoundButton
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:enabled="@{!TextUtils.isEmpty(data.txt_phone) &amp;&amp;!TextUtils.isEmpty(data.txt_nick) &amp;&amp; !TextUtils.isEmpty(data.txt_pwd) &amp;&amp; data.binding.protocolView.isCheckbox}"
+                android:gravity="center"
+                android:onClick="@{data.onClick_ok}"
+                android:text="注册"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                app:qmui_backgroundColor="@color/btn_sel_positive_bg_color"
+                app:qmui_borderColor="@color/transparent"
+                app:qmui_borderWidth="0px"
+                app:qmui_radius="24dp" />
+        </com.watayouxiang.androidutils.widget.qmui.TioShadowLayout>
+
+        <!--验证码登录-->
+        <TextView
+            android:id="@+id/tv_codeLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:onClick="@{data.onClick_codeLogin}"
+            android:text="验证码登录"
+            android:textColor="@color/account_sel_tip_txt_color"
+            android:textSize="12sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/ll_ok"
+            app:layout_constraintStart_toStartOf="@id/ll_ok"
+            app:layout_constraintTop_toBottomOf="@id/ll_ok" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

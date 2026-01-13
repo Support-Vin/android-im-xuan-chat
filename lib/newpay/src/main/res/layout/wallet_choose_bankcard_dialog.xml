@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/androidutils_bottom_dialog_bg"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:id="@+id/rl_topContainer"
+            android:layout_width="match_parent"
+            android:layout_height="33dp">
+
+            <ImageView
+                android:id="@+id/iv_close"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:paddingLeft="15dp"
+                android:src="@drawable/androidutils_dialog_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="选择平台"
+                android:textColor="@color/gray_666666"
+                android:textSize="@dimen/sp_14" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_0_8"
+                android:layout_alignParentBottom="true"
+                android:background="#F5F5F5" />
+        </RelativeLayout>
+
+        <com.watayouxiang.androidutils.widget.TioRecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:maxHeight="280dp" />
+
+        <RelativeLayout
+            android:id="@+id/rl_bottomContainer"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:foreground="?attr/selectableItemBackground">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_0_8"
+                android:layout_alignParentTop="true"
+                android:background="#F5F5F5" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginLeft="15dp"
+                android:drawableLeft="@drawable/wallet_ic_add_bankcard"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:text="添加平台"
+                android:textColor="#6FE1EC"
+                android:textSize="@dimen/sp_14" />
+        </RelativeLayout>
+
+    </LinearLayout>
+</layout>

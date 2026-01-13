@@ -1,0 +1,27 @@
+android {
+    dataBinding {
+        enabled true
+    }
+}
+
+dependencies {
+    implementation Config.depConfig.lifecycle_viewmodel_savedstate.dep
+    implementation Config.depConfig.androidx_swiperefreshlayout.dep
+    implementation Config.depConfig.androidx_appcompat.dep
+    implementation Config.depConfig.material.dep
+    implementation Config.depConfig.androidx_constraintlayout.dep
+
+    api Config.depConfig.lib_androidutils.dep
+    api Config.depConfig.lib_banner.dep
+    implementation Config.depConfig.lib_httpclient.dep
+    implementation Config.depConfig.lib_imclient.dep
+    implementation Config.depConfig.lib_db.dep
+
+    implementation Config.depConfig.lib_payease.dep
+}
+
+ext {
+    PUBLISH_GROUP_ID = 'io.github.watayouxiang.tio'
+    PUBLISH_ARTIFACT_ID = 'payease-ui'
+    PUBLISH_VERSION = '2.4.5'
+}

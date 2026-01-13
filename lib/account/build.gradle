@@ -1,0 +1,14 @@
+dependencies {
+    implementation Config.depConfig.androidx_appcompat.dep
+    implementation Config.depConfig.material.dep
+    implementation Config.depConfig.lib_androidutils.dep
+    implementation Config.depConfig.lib_httpclient.dep
+    implementation Config.depConfig.lib_imclient.dep
+    implementation Config.depConfig.lib_db.dep
+    implementation Config.depConfig.lib_verification.dep
+    implementation Config.depConfig.lib_social_tio.dep
+    implementation Config.depConfig.lib_jpush.dep
+    implementation Config.depConfig.lib_common_tio.dep
+}
+
+//apply from: "config.gradle"

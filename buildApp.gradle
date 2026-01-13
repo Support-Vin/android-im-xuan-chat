@@ -1,0 +1,116 @@
+apply {
+    plugin "com.android.application"
+    if (Config.depConfig.plugin_kotlin.isApply) {
+        plugin Config.depConfig.plugin_kotlin.pluginId
+    }
+//    if (Config.depConfig.plugin_agcp.isApply) {
+//        plugin Config.depConfig.plugin_agcp.pluginId
+//    }
+//    if (Config.depConfig.plugin_gms.isApply) {
+//        plugin Config.depConfig.plugin_gms.pluginId
+//    }
+}
+
+android {
+    compileSdkVersion Config.compileSdkVersion
+    signingConfigs {
+        sign {
+            keyAlias 'key0'
+            keyPassword '123123'
+            storeFile file('../../../key/key.jks')
+            storePassword '123123'
+        }
+    }
+    defaultConfig {
+        applicationId Config.applicationId + suffix
+        minSdkVersion Config.minSdkVersion
+        targetSdkVersion Config.targetSdkVersion
+        versionCode Config.versionCode
+        versionName Config.versionName
+
+        multiDexEnabled true
+
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+
+        manifestPlaceholders = [OUT_APK_TIME: outApkTime]
+
+
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            resValue "string", "app_name", Config.appName + suffix
+            signingConfig signingConfigs.sign
+        }
+        debug {
+            minifyEnabled false
+            resValue "string", "app_name", Config.appName + suffix + ".debug"
+            signingConfig signingConfigs.sign
+        }
+    }
+
+//    android.applicationVariants.all { variant ->
+//        variant.outputs.all {
+//            def appName = "TioIm"
+//            outputFileName = "${appName}-${variant.baseName}-V${variant.versionName}.apk"
+//        }
+//    }
+
+    android.applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            def appName = "TioIm"
+            def timeStamp = new Date().format("yyyy-MM-dd_HH-mm-ss")
+            def fileName = "${appName}-${variant.baseName}-V${variant.versionName}-${timeStamp}.apk"
+            output.outputFileName = fileName
+            variant.assembleProvider.configure {
+                doLast {
+                    def apkDir = output.outputFile.parent
+                    println "✅ APK 输出路径：${apkDir}/${fileName}"
+                }
+            }
+        }
+
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    dataBinding {
+        enabled true
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = ['assets']
+        }
+    }
+}
+
+dependencies {
+    for (def entrySet : ConfigUtils.getApplyPkgs().entrySet()) {
+        api entrySet.value.dep
+    }
+
+    if (Config.depConfig.feature_mock.isApply) {
+        api Config.depConfig.feature_mock.dep
+    }
+}
+
+def getSuffix() {
+    if (project.name == "feature_launcher_app") return ""
+    return "." + project.name.substring("feature_".length(), project.name.length() - "_app".length())
+}
+
+static def getOutApkTime() {
+    return new Date().format("yyyy-MM-dd HH:mm:ss", TimeZone.getTimeZone("GMT+08"))
+}

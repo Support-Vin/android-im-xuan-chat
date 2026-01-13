@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--<string name="app_name">轩聊</string>-->
+    <string name="app_exit_float_window_tip" tools:ignore="MissingTranslation">正在直播中，请稍后再试。</string>
+    <string name="app_main_item_video_live" tools:ignore="MissingTranslation">在线直播</string>
+</resources>

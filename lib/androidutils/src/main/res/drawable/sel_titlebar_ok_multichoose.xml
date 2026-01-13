@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="false">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/radius_2" />
+            <padding android:bottom="@dimen/dp_4" android:left="@dimen/dp_8" android:right="@dimen/dp_8" android:top="@dimen/dp_4" />
+
+            <!-- 使用渐变色替代纯色 -->
+            <gradient android:angle="315" android:endColor="#A0EEA2" android:startColor="#6FE1EC" />
+        </shape>
+    </item>
+</selector>

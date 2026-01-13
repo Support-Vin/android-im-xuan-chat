@@ -1,0 +1,9 @@
+
+<!-- res/drawable/rounded_white_background.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="12dp" /> <!-- 圆角半径，可以根据需求调整 -->
+    <stroke
+        android:width="2dp"
+        android:color="#FFFFFF" /> <!-- 白色边框 -->
+    <solid android:color="#1AFFFFFF" /> <!-- 10%不透明的白色背景 -->
+</shape>

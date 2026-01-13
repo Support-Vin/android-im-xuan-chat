@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+
+        <!--状态栏-->
+        <FrameLayout
+            android:id="@+id/fl_statusBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/blue_61a1fe"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!--背景-->
+        <ImageView
+            android:id="@+id/v_bg"
+            android:layout_width="match_parent"
+            android:layout_height="214dp"
+            android:background="@drawable/bg_me_home_new"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/fl_statusBar" />
+
+        <!--主体-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <!--功能Tab-->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="190dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/dp_20"
+                    android:layout_marginBottom="10dp"
+                    app:cardCornerRadius="@dimen/dp_10"
+                    app:cardElevation="@dimen/dp_5">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:orientation="vertical"
+                        android:paddingVertical="@dimen/dp_10">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/dp_10"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:gravity="start"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="总资产(元)"
+                                    android:textColor="#939393"
+                                    android:textSize="@dimen/sp_12" />
+
+                                <TextView
+                                    android:id="@+id/tv_balance"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/dp_5"
+                                    android:text="1231"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/sp_20"
+                                    android:textStyle="bold" />
+
+
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="1dp"/>
+
+                            <!-- 可提现金 -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="可提现金"
+                                    android:textColor="#939393"
+                                    android:textSize="@dimen/sp_12" />
+
+
+
+                                <TextView
+                                    android:id="@+id/tv_balance_withdraw"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/dp_5"
+                                    android:text="12312"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/sp_20"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="1dp"/>
+
+                            <!-- 出纳管理 -->
+                            <LinearLayout
+                                android:id="@+id/ll_balance_cashier"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tv_balance_detail"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:paddingHorizontal="10dp"
+                                    android:text="资金明细"
+                                    android:textColor="#4E95E6"
+                                    android:textSize="@dimen/sp_12"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tv_balance_cashier"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:text="出纳管理"
+                                    android:textColor="#4E95E6"
+                                    android:textSize="@dimen/sp_12"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+
+
+                        <View
+                            android:visibility="gone"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_1"
+                            android:layout_marginHorizontal="@dimen/dp_10"
+                            android:layout_marginTop="@dimen/dp_5"
+                            android:background="#EFEFEF" />
+
+                        <LinearLayout
+                            android:visibility="gone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/dp_10"
+                            android:orientation="horizontal">
+
+
+
+                            <!-- 扶贫基金 -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingVertical="5dp"
+                                    android:text="扶梦基金"
+                                    android:textColor="#939393"
+                                    android:textSize="@dimen/sp_12" />
+
+                                <TextView
+                                    android:id="@+id/tv_balance_fund"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingVertical="5dp"
+                                    android:text="200000.34"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/sp_12"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+                            <!-- 政治红利 -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingVertical="5dp"
+                                    android:text="政治红利"
+                                    android:textColor="#939393"
+                                    android:textSize="@dimen/sp_12" />
+
+                                <TextView
+                                    android:id="@+id/tv_balance_bonus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingVertical="5dp"
+                                    android:text="200000.34"
+                                    android:textColor="@color/black"
+                                    android:textSize="@dimen/sp_12"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+                </androidx.cardview.widget.CardView>
+
+
+            </RelativeLayout>
+
+
+            <!--立即分享-->
+            <RelativeLayout
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/dp_20">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/rl_share"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="12dp">
+
+                    <ImageView
+                        android:id="@+id/iv_share"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/share_bg" />
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentRight="true"
+                            android:background="@drawable/bg_share_text"
+                            android:paddingHorizontal="@dimen/dp_15"
+                            android:paddingVertical="@dimen/dp_5"
+                            android:text="立即分享"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+
+                    </RelativeLayout>
+
+
+                </androidx.cardview.widget.CardView>
+
+            </RelativeLayout>
+
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@color/white">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/dp_20"
+                    android:layout_marginTop="@dimen/dp_10"
+                    app:cardCornerRadius="@dimen/dp_10"
+                    app:cardElevation="@dimen/dp_5">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/white"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/dp_10">
+
+                        <!--账号-->
+
+                        <!--签到中心-->
+                        <RelativeLayout
+                            android:id="@+id/rl_account"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_50">
+
+                            <ImageView
+                                android:id="@+id/iv_account"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/home_user_ic_account_new" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_account"
+                                android:text="账号"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:id="@+id/rl_sign"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_50">
+
+                            <ImageView
+                                android:id="@+id/iv_sign"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/home_user_sign" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_sign"
+                                android:text="签到中心"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <!--我的团队-->
+                        <RelativeLayout
+                            android:visibility="gone"
+                            android:id="@+id/rl_my_team"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_40">
+
+                            <ImageView
+                                android:id="@+id/iv_my_team"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/home_user_my_team" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_my_team"
+                                android:text="我的团队"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <!--直播-->
+                        <RelativeLayout
+                            android:id="@+id/rl_live"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_40"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:id="@+id/iv_live"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/icon_zhibo" />
+
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_live"
+                                android:text="直播"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <!--钱包-->
+                        <RelativeLayout
+                            android:id="@+id/rl_wallet"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_40"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:id="@+id/iv_wallet"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/ic_wallet_new" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_wallet"
+                                android:text="钱包"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <!--个人资料-->
+                        <RelativeLayout
+                            android:id="@+id/rl_modifyInfo"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_50"
+                            android:foreground="?attr/selectableItemBackground">
+
+                            <ImageView
+                                android:id="@+id/iv_modifyInfo"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/ic_personal_data_new" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_modifyInfo"
+                                android:text="个人资料"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <!--党政党规-->
+                        <RelativeLayout
+                            android:visibility="gone"
+                            android:id="@+id/rl_partyGovRegs"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_40"
+                            android:foreground="?attr/selectableItemBackground">
+
+                            <ImageView
+                                android:id="@+id/iv_partyGovRegs"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/party_gov_regs_ic" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_partyGovRegs"
+                                android:text="党政党规"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <!--党员之路-->
+                        <RelativeLayout
+                            android:visibility="gone"
+                            android:id="@+id/rl_partyPath"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_40">
+
+                            <ImageView
+                                android:id="@+id/iv_partyPath"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/party_path_ic" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_partyPath"
+                                android:text="党员之路"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <!--我加入的国家政策-->
+                        <RelativeLayout
+                            android:visibility="gone"
+                            android:id="@+id/rl_myPolicies"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_40">
+
+                            <ImageView
+                                android:id="@+id/iv_myPolicies"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/my_policies_ic" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_myPolicies"
+                                android:text="我加入的国家政策"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <!--公告公示-->
+                        <RelativeLayout
+                            android:id="@+id/rl_announcements"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_50">
+
+                            <ImageView
+                                android:id="@+id/iv_announcements"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/announcements_ic" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_announcements"
+                                android:text="公告公示"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/androidutils_ic_forward_new" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dp_0_8"
+                                android:layout_alignParentBottom="true"
+                                android:background="@color/gray_e9e9e9" />
+                        </RelativeLayout>
+
+                        <!--设置-->
+                        <RelativeLayout
+                            android:id="@+id/rl_settings"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/dp_50">
+
+                            <ImageView
+                                android:id="@+id/iv_settings"
+                                android:layout_width="@dimen/dp_24"
+                                android:layout_height="@dimen/dp_24"
+                                android:layout_centerVertical="true"
+                                android:src="@drawable/ic_settings_new" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_marginLeft="@dimen/dp_5"
+                                android:layout_toRightOf="@id/iv_settings"
+                                android:text="设置"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/sp_12" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+
+                                android:src="@drawable/androidutils_ic_forward_new" />
+                        </RelativeLayout>
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </ScrollView>
+
+        </LinearLayout>
+
+
+
+        <!--个人中心-->
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="49dp"
+            android:singleLine="true"
+            android:text="@string/test_me_title"
+            android:textColor="#262904"
+            android:textSize="@dimen/sp_20"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!--头像-->
+        <com.watayouxiang.androidutils.widget.imageview.TioImageView
+            android:id="@+id/hiv_avatar"
+            android:layout_width="@dimen/dp_60"
+            android:layout_height="@dimen/dp_60"
+            android:layout_marginTop="@dimen/dp_10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_title" />
+
+        <!--昵称-->
+        <TextView
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/dp_15"
+            android:layout_marginRight="@dimen/dp_15"
+            android:singleLine="true"
+            android:text="@string/test_name"
+            android:textColor="#262904"
+            android:textSize="@dimen/sp_16"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/hiv_avatar" />
+
+        <!--编辑签名-->
+        <ImageView
+            android:id="@+id/iv_edit_sign"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dp_2"
+            android:layout_marginEnd="@dimen/dp_15"
+            android:src="@drawable/ic_edit_sign"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/tv_name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tv_name"
+            app:layout_constraintTop_toTopOf="@id/tv_name" />
+
+        <LinearLayout
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_2"
+            android:gravity="center"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/tv_name">
+
+            <TextView
+                android:id="@+id/tv_email"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="我的邀请码："
+                android:textColor="#262904"
+                android:textSize="@dimen/sp_12" />
+
+            <TextView
+                android:id="@+id/tv_inviteCode"
+                android:layout_marginStart="5dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="复制邀请码"
+                android:textColor="#4E95E6"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <!--二维码-->
+        <ImageView
+            android:id="@+id/iv_qrcode"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="10dp"
+            android:src="@drawable/qrcode_ic_qrcode"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tv_title" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

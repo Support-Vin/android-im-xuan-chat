@@ -1,0 +1,33 @@
+buildscript {
+    ConfigUtils.init(gradle)
+
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+        maven { url 'https://developer.huawei.com/repo/' }
+        maven { url 'https://maven.aliyun.com/repository/public/' }
+        maven { url 'https://repo.huaweicloud.com/repository/maven/' }
+    }
+    dependencies {
+        for (def entrySet : ConfigUtils.getApplyPlugins().entrySet()) {
+            classpath entrySet.value.dep
+        }
+    }
+}
+
+allprojects {
+    repositories {
+        maven() { url uri("${project.rootDir.path}/repo") }
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+        maven { url 'https://developer.huawei.com/repo/' }
+        maven { url 'https://maven.aliyun.com/repository/public/' }
+        maven { url 'https://repo.huaweicloud.com/repository/maven/' }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

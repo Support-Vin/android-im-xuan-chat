@@ -1,0 +1,10 @@
+dependencies {
+    api Config.depConfig.liveness_silent_offline_cn_release.dep
+    implementation Config.depConfig.androidx_appcompat.dep
+}
+
+ext {
+    PUBLISH_GROUP_ID = 'io.github.watayouxiang.3rd'
+    PUBLISH_ARTIFACT_ID = 'common-silent'
+    PUBLISH_VERSION = '2.4.5'
+}

@@ -1,0 +1,81 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Gradle
+.gradle/
+/build/
+
+# Android Studio
+.idea/
+*.iml
+*.hprof
+local.properties
+
+# Keystore files
+*.jks
+*.keystore
+
+# Generated files
+captures/
+outputs/
+intermediates/
+
+# Dependency directories
+**/node_modules/
+**/.yarn/
+**/npm-debug.log
+
+# Log and temp files
+*.log
+*.temp
+*.tmp
+
+# Compiled files
+*.class
+*.dex
+*.apk
+*.ap_
+*.aab
+
+# Cache files
+.cxx/
+.externalNativeBuild/
+
+# Miscellaneous
+*.swp
+*.swo
+*.DS_Store
+
+# Firebase / Google Services
+google-services.json
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Proguard and Lint
+proguard/
+lint/intermediates/
+lint/generated/
+
+# Windows
+Thumbs.db
+*.bak
+/lib/imclient/build/
+/lib/common-silent/build/
+/lib/imclient/build/
